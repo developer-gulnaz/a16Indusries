@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+@keyframes flight {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+.animate-flight {
+  animation: flight 12s linear infinite;
+}
+
+.animate-flight-slow {
+  animation: flight 20s linear infinite;
+}
+
+/* ================= FLIGHT PATHS ================= */
+@keyframes flight {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -220;
+  }
+}
+
+.animate-flight {
+  animation: flight 12s linear infinite;
+}
+
+.animate-flight-slow {
+  animation: flight 20s linear infinite;
+}
+
+/* ================= AIR STREAKS ================= */
+.air-streak {
+  position: absolute;
+  left: -200px;
+  width: 180px;
+  height: 2px;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(56, 189, 248, 0.6),
+      transparent);
+  animation: streak 8s linear infinite;
+}
+
+@keyframes streak {
+  to {
+    transform: translateX(140vw);
+  }
+}
+
+/* ================= HUD ORBS ================= */
+.hud-orb {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 9999px;
+  background: radial-gradient(circle,
+      rgba(56, 189, 248, 0.25),
+      transparent 70%);
+  filter: blur(22px);
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-40px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.delay-2000 {
+  animation-delay: 2s;
+}
+
+.delay-4000 {
+  animation-delay: 4s;
+}
+
+@keyframes slow-float {
+  0% {
+    transform: translateY(-50%) translateX(0);
+  }
+
+  50% {
+    transform: translateY(-52%) translateX(-6px);
+  }
+
+  100% {
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+.animate-slow-float {
+  animation: slow-float 18s ease-in-out infinite;
+}
+
+/* CORE */
+.core {
+  fill: #facc15;
+  filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.6));
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* NODES */
+.node {
+  fill: #1a1a1a;
+  stroke: #facc15;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.35));
+}
+
+.node.subtle {
+  opacity: 0.65;
+}
+
+/* ORBIT ROTATION */
+.orbit.slow {
+  transform-origin: 250px 250px;
+  animation: rotate 22s linear infinite;
+}
+
+/* LINKS */
+.links line {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-dasharray: 4 8;
+  animation: dash 3s linear infinite;
+}
+
+/* ANIMATIONS */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+
+
+/* SectionBackground.tsx */
+
+/* CORE */
+.core-glow {
+  fill: #113e79;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* STACK */
+.stack polygon {
+  fill: #073571;
+  opacity: 0;
+  animation: rise 3s infinite;
+}
+
+.s1 polygon {
+  animation-delay: 0s;
+  opacity: 0.25;
+}
+
+.s2 polygon {
+  animation-delay: .3s;
+  opacity: 0.4;
+}
+
+.s3 polygon {
+  animation-delay: .6s;
+  opacity: 0.6;
+}
+
+.s4 polygon {
+  animation-delay: .9s;
+  opacity: 0.9;
+}
+
+/* RINGS */
+.ring {
+  fill: none;
+  stroke: #295b9e;
+  stroke-width: 1;
+  transform-origin: 200px 150px;
+}
+
+.ring.slow {
+  animation: rotate 14s linear infinite;
+}
+
+.ring.fast {
+  animation: rotate 8s linear infinite reverse;
+}
+
+/* LINKS */
+.link {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-dasharray: 4 6;
+  animation: dash 3s linear infinite;
+}
+
+/* ANIMATIONS */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(16px);
+    filter: blur(2px);
+  }
+
+  50% {
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  100% {
+    transform: translateY(-12px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+
+/* ContactBackground */
+.cb-link {
+  stroke: rgba(255, 255, 255, 0.32);
+  stroke-width: 1;
+}
+
+.cb-line-dash line {
+  stroke-dasharray: 6 8;
+  animation: cbDash 5s linear infinite;
+}
+
+.cb-drift-slow {
+  transform-origin: 430px 270px;
+  animation: cbDriftSlow 14s ease-in-out infinite;
+}
+
+.cb-drift-mid {
+  transform-origin: 430px 270px;
+  animation: cbDriftMid 10s ease-in-out infinite;
+}
+
+.cb-drift-fast {
+  transform-origin: 618px 240px;
+  animation: cbDriftFast 7s ease-in-out infinite;
+}
+
+.cb-orbit {
+  transform-origin: 432px 308px;
+  animation: cbOrbit 12s linear infinite;
+}
+
+.cb-pulse {
+  animation: cbPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes cbDriftSlow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-10px) translateX(-6px); }
+}
+
+@keyframes cbDriftMid {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes cbDriftFast {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes cbOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cbPulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes cbDash {
+  to { stroke-dashoffset: -28; }
+}
+
+/* Mobile: static */
+@media (max-width: 768px) {
+  .cb-drift-slow,
+  .cb-drift-mid,
+  .cb-drift-fast,
+  .cb-orbit,
+  .cb-pulse,
+  .cb-line-dash line {
+    animation: none;
+  }
+}
